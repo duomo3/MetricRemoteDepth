@@ -1,0 +1,8 @@
+image_path,run_id,index_in_run,camera_e_m,camera_n_m,camera_u_m
+images/001.jpg,strip01,0,100,200,125.0
+images/002.jpg,strip01,1,105,201,125.0
+images/003.jpg,strip01,2,110,200,125.0
+images/004.jpg,strip01,3,115,201,125.0
+images/005.jpg,strip01,4,120,200,125.0
+images/006.jpg,strip01,5,125,201,125.0
+images/007.jpg,strip01,6,130,200,125.0
