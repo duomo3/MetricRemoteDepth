@@ -1,4 +1,4 @@
-# MetricRemote Depth — standalone inference
+# MetricRemote Depth
 
 MetricRemote Depth estimates **optical-axis depth in metres** from UAV imagery and 3D camera positions. The output grid is 3008 × 2008 pixels. Depth measures distance along the camera's forward axis, which differs from elevation and radial range.
 
