@@ -57,3 +57,41 @@ Source codes indicate invalid (0), geometric observation (1), global fallback (3
 ## Third-party components
 
 The repository includes inference code from [RoMa](third_party/RoMa_official/LICENSE) and [Depth Anything V2](third_party/DepthAnythingV2/LICENSE). Model weights have separate terms, including non-commercial restrictions for [Depth Anything V2 Large](https://huggingface.co/depth-anything/Depth-Anything-V2-Large). See [download_weights.sh](download_weights.sh) for sources.
+
+## Interactive demo
+
+Run the demo on a Linux workstation with an NVIDIA CUDA GPU. Install the
+dependencies and download the verified checkpoints as described above,
+using `bash download_weights.sh weights` to place them in the default demo
+directory. Launch from the repository root.
+
+```bash
+python -m pip install -r demo/requirements.txt
+python -m streamlit run demo/app.py --server.address 127.0.0.1
+```
+
+1. Open the localhost URL in a browser. Upload overlapping JPEG, PNG or TIFF
+   frames at 6016 × 4016 from one physical camera at a fixed zoom and viewing
+   direction. Upload **at least seven images per strip**. The count can vary
+   between strips and runs. Budget disk space for the native-resolution
+   intermediate files.
+2. Upload a CSV with one row per exact uploaded filename (no folder prefix).
+   Use the `image_path,run_id,index_in_run` columns followed by either the
+   three local ENU coordinates in metres from [the example](examples/gps.csv)
+   or `latitude_deg,longitude_deg,ellipsoid_height_m` in WGS84. Use ellipsoidal
+   camera heights. The demo converts WGS84 to a shared local ENU frame.
+   Use a distinct `run_id` for each flight strip and ascending, unique
+   indices within a strip. The CSV determines the order.
+3. Choose the viewing direction and run. Preview frames with valid depth and
+   download the ZIP. It contains one lossless `depth/<frame_id>.npz` per
+   successful frame plus `frames.csv`, which maps IDs back to original image
+   names and lists coverage and status for every frame. Each NPZ contains
+   `depth_optical_m` (3008 × 2008 grid), `valid_mask`, and `depth_source`.
+   The preview colour scale is per frame and has units of metres.
+
+Set `MRD_DEMO_WEIGHTS` to locate an existing checkpoint directory.
+Set `MRD_DEMO_WORK` to an existing directory on a disk with space for job
+files. Uploads and results are processed locally. GitHub hosts the source
+code. Temporary job files are replaced when you start a new run in the
+same session. Processing time depends on the number of frames and the
+quality of shared scene observations.
